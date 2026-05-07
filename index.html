@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophisa Soluções Integradas | Consultoria e Gestão para PMEs</title>
+    <meta name="description" content="A Sophisa implanta processos, indicadores e liderança nas PMEs do Rio Grande do Sul.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0D1B2E;
+            --navy-light: #162B4A;
+            --navy-dark: #08111D;
+            --gold: #C9A84C;
+            --white: #FFFFFF;
+            --platinum: #E8E8E8;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--platinum);
+            color: var(--navy);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .text-center { text-align: center; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .min-h-screen { min-height: 100vh; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+        .grid { display: grid; gap: 2rem; }
+        .grid-cols-1 { grid-template-columns: 1fr; }
+        
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .md\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+        }
+
+        .py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+        .pt-32 { padding-top: 8rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mt-12 { margin-top: 3rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .max-w-3xl { max-width: 48rem; }
+        .max-w-4xl { max-width: 56rem; }
+
+        .text-navy { color: var(--navy); }
+        .text-gold { color: var(--gold); }
+        .text-white { color: var(--white); }
+        .text-platinum { color: var(--platinum); }
+        .bg-navy { background-color: var(--navy); }
+        .bg-white { background-color: var(--white); }
+        .bg-platinum { background-color: var(--platinum); }
+
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 2rem; }
+        .text-4xl { font-size: 2.25rem; }
+        
+        @media (min-width: 768px) {
+            .md\:text-5xl { font-size: 3rem; }
+            .md\:text-6xl { font-size: 3.75rem; }
+        }
+
+        /* Scroll Progress */
+        #progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: var(--gold); width: 0%; z-index: 1001;
+        }
+
+        /* Header */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 24px 0; z-index: 1000; transition: all 0.3s ease;
+        }
+        header.scrolled {
+            padding: 12px 0; background: rgba(13, 27, 46, 0.85);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        }
+        .logo-text {
+            font-family: var(--font-heading); font-size: 1.5rem;
+            font-weight: 700; color: var(--white); letter-spacing: 2px;
+        }
+        .logo-s { color: var(--gold); }
+
+        /* Logo Image Styles */
+        .logo-img-nav {
+            height: 52px; width: auto; object-fit: contain;
+            display: block;
+        }
+        .logo-img-hero {
+            height: 110px; width: auto; object-fit: contain;
+            display: block; margin: 0 auto 32px auto;
+            animation: logoEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes logoEntrance {
+            from { opacity: 0; transform: scale(0.9); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .logo-img-footer {
+            height: 70px; width: auto; object-fit: contain;
+            display: block; margin: 0 auto 24px auto; opacity: 0.85;
+        }
+        .nav-link {
+            color: var(--white); font-weight: 500; font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: var(--gold); }
+        .mobile-menu-btn { display: none; color: white; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        @media (max-width: 767px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+
+        /* Button */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 18px 36px; font-family: var(--font-body); font-weight: 600;
+            border-radius: 4px; text-transform: uppercase; letter-spacing: 1px;
+            cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+            position: relative; overflow: hidden; font-size: 0.9rem; gap: 8px;
+        }
+        .btn-gold { background-color: var(--gold); color: var(--navy); border: none; }
+        .btn-gold:hover {
+            transform: translateY(-3px); box-shadow: 0 10px 25px rgba(201, 168, 76, 0.4);
+        }
+        .shimmer::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-20deg); animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+
+        /* Canvas */
+        #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Cards */
+        .card-basic {
+            background: white; padding: 40px 30px; border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .card-icon {
+            color: var(--gold); width: 48px; height: 48px;
+            margin: 0 auto 20px auto; display: block;
+        }
+        
+        /* 3D Cards */
+        .card-3d-wrapper { perspective: 1000px; height: 100%; }
+        .card-3d {
+            background-color: var(--navy-light); padding: 40px 30px; border-radius: 8px;
+            height: 100%; border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.1s ease-out, box-shadow 0.3s;
+            transform-style: preserve-3d; display: flex; flex-direction: column;
+        }
+        .card-3d:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.5); border-color: rgba(201, 168, 76, 0.3); }
+        .card-3d-inner { transform: translateZ(30px); }
+
+        /* Timeline */
+        .timeline-container { position: relative; display: flex; flex-direction: column; gap: 30px; }
+        @media (min-width: 768px) { .timeline-container { flex-direction: row; gap: 0; } }
+        .timeline-line {
+            position: absolute; top: 24px; left: 0; height: 2px; background: var(--platinum);
+            width: 100%; z-index: 0; display: none;
+        }
+        @media (min-width: 768px) { .timeline-line { display: block; } }
+        .timeline-fill {
+            position: absolute; top: 0; left: 0; height: 100%; background: var(--gold);
+            width: 0%; transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .timeline-step { flex: 1; position: relative; z-index: 1; text-align: center; }
+        @media (min-width: 768px) { .timeline-step { padding-top: 50px; } }
+        .step-dot {
+            width: 16px; height: 16px; background: var(--white); border: 2px solid var(--gold);
+            border-radius: 50%; position: absolute; top: 17px; left: 50%;
+            transform: translateX(-50%); display: none;
+        }
+        @media (min-width: 768px) { .step-dot { display: block; } }
+
+        /* Counters */
+        .counter-val {
+            font-size: 3.5rem; font-family: var(--font-heading); color: var(--gold);
+            font-weight: 700; line-height: 1; margin-bottom: 10px; display: inline-block;
+        }
+        .counter-symbol {
+            font-size: 2.5rem; font-family: var(--font-heading); color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Founder Image */
+        .founder-img {
+            width: 100%; max-width: 350px; aspect-ratio: 1; border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--gold) 100%);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .founder-img::after {
+            content: 'S'; font-family: var(--font-heading); font-size: 8rem; color: rgba(255,255,255,0.2);
+        }
+
+        /* Carousel */
+        .carousel { overflow: hidden; padding: 20px 0; }
+        .carousel-track { display: flex; transition: transform 0.5s ease; }
+        .carousel-item { min-width: 100%; padding: 0 15px; }
+        @media (min-width: 768px) { .carousel-item { min-width: 33.333%; } }
+        .testimonial-card {
+            background: var(--navy-light); padding: 40px 30px; border-radius: 8px;
+            height: 100%; position: relative; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .quote-mark {
+            color: var(--gold); font-size: 4rem; font-family: var(--font-heading);
+            line-height: 0; position: absolute; top: 40px; left: 30px; opacity: 0.3;
+        }
+        .dots { display: flex; justify-content: center; gap: 12px; margin-top: 30px; }
+        .dot {
+            width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2);
+            cursor: pointer; transition: 0.3s;
+        }
+        .dot.active { background: var(--gold); transform: scale(1.2); }
+
+        /* Final CTA */
+        .bg-gradient-cta {
+            background: linear-gradient(135deg, var(--navy) 0%, #302610 100%);
+        }
+        .guarantees {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 24px;
+        }
+        .guarantee-item { display: flex; align-items: center; gap: 8px; color: var(--platinum); font-size: 0.9rem; }
+        .guarantee-icon { color: var(--gold); width: 18px; height: 18px; }
+
+        /* Floating WA */
+        .floating-wa {
+            position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white;
+            border-radius: 50px; display: flex; align-items: center; padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 999; opacity: 0;
+            transform: translateY(20px) scale(0.9); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 60px; height: 60px; overflow: hidden;
+        }
+        .floating-wa.show { opacity: 1; transform: translateY(0) scale(1); animation: pulse-wa 2s infinite; }
+        .floating-wa:hover { width: 230px; animation: none; background: #20BA56; }
+        .wa-icon { width: 30px; height: 30px; flex-shrink: 0; fill: currentColor; }
+        .wa-text {
+            font-family: var(--font-body); font-weight: 600; white-space: nowrap;
+            margin-left: 12px; opacity: 0; transition: opacity 0.3s; font-size: 0.95rem;
+        }
+        .floating-wa:hover .wa-text { opacity: 1; }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Link Discreet */
+        .link-discreet {
+            color: var(--gold); font-weight: 600; text-decoration: none;
+            position: relative; display: inline-block; margin-top: 20px;
+        }
+        .link-discreet::after {
+            content: ''; position: absolute; width: 100%; transform: scaleX(0); height: 1px;
+            bottom: 0; left: 0; background-color: var(--gold); transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .link-discreet:hover::after { transform: scaleX(1); transform-origin: bottom left; }
+
+        footer { border-top: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <header id="header">
+        <div class="container flex justify-between items-center">
+            <a href="#" aria-label="Sophisa Soluções Integradas">
+                <img src="logo.png" alt="Sophisa Soluções Integradas" class="logo-img-nav">
+            </a>
+            <nav class="desktop-nav flex gap-8">
+                <a href="#servicos" class="nav-link">Serviços</a>
+                <a href="#metodo" class="nav-link">Método</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="#depoimentos" class="nav-link">Depoimentos</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center bg-navy pt-20 overflow-hidden">
+        <canvas id="hero-canvas"></canvas>
+        <div class="container relative z-10 text-center">
+            <div class="max-w-4xl mx-auto reveal active">
+                <img src="logo.png" alt="Sophisa Soluções Integradas" class="logo-img-hero">
+                <h1 class="text-white text-4xl md:text-5xl lg:text-6xl mb-6">
+                    Sua empresa tem potencial.<br> <span class="text-gold">Falta o sistema de gestão certo para crescer.</span>
+                </h1>
+                <p class="text-platinum text-lg md:text-xl mb-10 max-w-3xl mx-auto">
+                    A Sophisa implanta processos, indicadores e liderança nas PMEs do Rio Grande do Sul que querem trabalhar com multinacionais — ou que já trabalham e precisam se profissionalizar.
+                </p>
+                <a href="https://wa.me/5551991425591?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20diagnóstico%20gratuito%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-gold shimmer mb-8">
+                    Quero um Diagnóstico Gratuito 
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <div class="text-platinum text-sm opacity-80 mt-4">
+                    Fundada em 2024 · Região Metropolitana de Porto Alegre · Metodologia comprovada em grandes operações
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOR SECTION -->
+    <section id="dor" class="py-24 bg-platinum">
+        <div class="container">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-navy text-3xl md:text-4xl">Você reconhece algum desses cenários?</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 mb-12">
+                <div class="card-basic reveal">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    <h3 class="text-navy text-xl mb-3">Esforço sem Resultado</h3>
+                    <p class="text-navy opacity-80">Sua equipe trabalha muito, mas os resultados não aparecem no faturamento no final do mês.</p>
+                </div>
+                <div class="card-basic reveal">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"></circle><path d="M5 22v-2a7 7 0 0 1 14 0v2"></path><line x1="19" y1="12" x2="22" y2="12"></line><line x1="2" y1="12" x2="5" y2="12"></line></svg>
+                    <h3 class="text-navy text-xl mb-3">Dependência Total</h3>
+                    <p class="text-navy opacity-80">Você depende de tudo e não consegue delegar — a empresa para quando você para.</p>
+                </div>
+                <div class="card-basic reveal">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <h3 class="text-navy text-xl mb-3">Perda de Oportunidades</h3>
+                    <p class="text-navy opacity-80">Perdeu ou quase perdeu um contrato com uma grande empresa por falta de organização interna.</p>
+                </div>
+            </div>
+            <div class="text-center reveal">
+                <p class="text-2xl font-heading font-bold text-gold mb-4">Se você se identificou com pelo menos um, a Sophisa foi criada para você.</p>
+                <a href="https://wa.me/5551991425591?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Sophisa." target="_blank" rel="noopener noreferrer" class="link-discreet">Me identifico — quero conversar →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS SECTION -->
+    <section id="servicos" class="py-24 bg-navy">
+        <div class="container">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-white text-3xl md:text-4xl">O que a Sophisa entrega para a sua empresa</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 mb-16 gap-6">
+                
+                <div class="card-3d-wrapper reveal">
+                    <div class="card-3d">
+                        <div class="card-3d-inner text-center">
+                            <svg class="icon-gold mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                            <h3 class="text-white text-lg mb-3">Diagnóstico 360°</h3>
+                            <p class="text-platinum text-sm opacity-80">Processos, pessoas, indicadores, custos e segurança.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d-wrapper reveal">
+                    <div class="card-3d">
+                        <div class="card-3d-inner text-center">
+                            <svg class="icon-gold mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            <h3 class="text-white text-lg mb-3">Indicadores</h3>
+                            <p class="text-platinum text-sm opacity-80">Implantação de rotinas e indicadores de desempenho.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d-wrapper reveal">
+                    <div class="card-3d">
+                        <div class="card-3d-inner text-center">
+                            <svg class="icon-gold mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <h3 class="text-white text-lg mb-3">Liderança</h3>
+                            <p class="text-platinum text-sm opacity-80">Formação e desenvolvimento de lideranças.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d-wrapper reveal">
+                    <div class="card-3d">
+                        <div class="card-3d-inner text-center">
+                            <svg class="icon-gold mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                            <h3 class="text-white text-lg mb-3">Projetos</h3>
+                            <p class="text-platinum text-sm opacity-80">Gestão de projetos industriais complexos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d-wrapper reveal">
+                    <div class="card-3d">
+                        <div class="card-3d-inner text-center">
+                            <svg class="icon-gold mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            <h3 class="text-white text-lg mb-3">Treinamentos</h3>
+                            <p class="text-platinum text-sm opacity-80">Treinamentos presenciais e digitais para todos os níveis.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="text-center reveal">
+                <a href="https://wa.me/5551991425591?text=Olá!%20Vi%20os%20serviços%20da%20Sophisa%20e%20quero%20entender%20qual%20se%20aplica%20à%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                    Quero saber qual serviço é o certo para mim
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÉTODO SECTION -->
+    <section id="metodo" class="py-24 bg-white">
+        <div class="container">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-navy text-3xl md:text-4xl">Como a transformação acontece na prática</h2>
+            </div>
+            
+            <div class="timeline-container mb-16 reveal" id="timeline-box">
+                <div class="timeline-line">
+                    <div class="timeline-fill" id="timeline-progress"></div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-dot"></div>
+                    <h3 class="text-navy text-xl font-bold mb-2">Etapa 1</h3>
+                    <p class="text-navy opacity-80 px-4">Diagnóstico completo da operação atual.</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-dot"></div>
+                    <h3 class="text-navy text-xl font-bold mb-2">Etapa 2</h3>
+                    <p class="text-navy opacity-80 px-4">Mapeamento de gargalos e oportunidades.</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-dot"></div>
+                    <h3 class="text-navy text-xl font-bold mb-2">Etapa 3</h3>
+                    <p class="text-navy opacity-80 px-4">Implantação assistida com sua equipe.</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-dot"></div>
+                    <h3 class="text-navy text-xl font-bold mb-2">Etapa 4</h3>
+                    <p class="text-navy opacity-80 px-4">Acompanhamento de indicadores e resultados.</p>
+                </div>
+            </div>
+
+            <div class="text-center reveal">
+                <p class="text-xl font-heading font-bold text-navy mb-8">Você não recebe um relatório. Recebe uma transformação operando.</p>
+                <a href="https://wa.me/5551991425591?text=Olá!%20Quero%20entender%20como%20funciona%20o%20processo%20de%20implantação%20da%20Sophisa." target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                    Entender como funciona na prática
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NÚMEROS SECTION -->
+    <section id="numeros" class="py-24 bg-navy">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="counter-box reveal">
+                    <div class="text-gold"><span class="counter-symbol">+</span><span class="counter-val" data-target="50">0</span></div>
+                    <p class="text-platinum">Diagnósticos realizados</p>
+                </div>
+                <div class="counter-box reveal">
+                    <div class="text-gold"><span class="counter-symbol">+</span><span class="counter-val" data-target="20">0</span></div>
+                    <p class="text-platinum">Anos de experiência da fundadora</p>
+                </div>
+                <div class="counter-box reveal">
+                    <div class="text-gold"><span class="counter-val" data-target="98">0</span><span class="counter-symbol">%</span></div>
+                    <p class="text-platinum">Dos clientes recomendam</p>
+                </div>
+                <div class="counter-box reveal">
+                    <div class="text-gold"><span class="counter-val" data-target="100">0</span><span class="counter-symbol">%</span></div>
+                    <p class="text-platinum">Presente em toda a Região Metropolitana de POA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE SECTION -->
+    <section id="sobre" class="py-24 bg-platinum">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+                <div class="reveal">
+                    <h2 class="text-navy text-3xl md:text-4xl mb-6">Quem está por trás da Sophisa</h2>
+                    <p class="text-navy text-lg opacity-80 mb-6">
+                        Fundei a Sophisa Soluções Integradas em 2024 para levar o mesmo sistema de gestão que usei em grandes operações às pequenas e médias empresas do Rio Grande do Sul.
+                    </p>
+                    <p class="text-navy text-lg opacity-80 mb-8">
+                        Com presença real, metodologia comprovada e compromisso com resultado — não com relatório.
+                    </p>
+                    <div class="border-l-4 border-gold pl-4 py-2">
+                        <p class="font-bold text-navy">Especialista em gestão de processos e pessoas</p>
+                        <p class="text-navy opacity-70">Fundadora da Sophisa</p>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="founder-img"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS SECTION -->
+    <section id="depoimentos" class="py-24 bg-navy">
+        <div class="container">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-white text-3xl md:text-4xl">O que dizem quem já transformou a operação</h2>
+            </div>
+            
+            <div class="carousel reveal">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <span class="quote-mark">"</span>
+                            <p class="text-platinum mb-8 relative z-10">A Sophisa revolucionou nossa operação. Antes, dependíamos de heróis apagando incêndios todos os dias. Agora temos processos estruturados e um faturamento que acompanha a organização.</p>
+                            <div>
+                                <p class="text-gold font-bold">Carlos Mendes</p>
+                                <p class="text-platinum text-sm opacity-70">Diretor, Transportadora Gaúcha Ltda</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <span class="quote-mark">"</span>
+                            <p class="text-platinum mb-8 relative z-10">Com os indicadores implantados e a capacitação da nossa liderança, reduzimos os custos operacionais em 20% já no primeiro semestre. Visão totalmente prática e orientada a dados.</p>
+                            <div>
+                                <p class="text-gold font-bold">Mariana Silveira</p>
+                                <p class="text-platinum text-sm opacity-70">Sócia-Fundadora, Indústria MS</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <span class="quote-mark">"</span>
+                            <p class="text-platinum mb-8 relative z-10">O diferencial da Sophisa é que eles não entregam um papel com teorias. Eles vão para a operação, treinam as pessoas e fazem a transformação acontecer junto com a equipe.</p>
+                            <div>
+                                <p class="text-gold font-bold">Roberto Almeida</p>
+                                <p class="text-platinum text-sm opacity-70">Gerente de Planta, Plásticos Sul</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dots" id="carousel-dots">
+                    <div class="dot active" data-index="0"></div>
+                    <div class="dot" data-index="1"></div>
+                    <div class="dot" data-index="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA SECTION -->
+    <section id="cta-final" class="py-32 bg-gradient-cta relative">
+        <div class="container text-center reveal">
+            <h2 class="text-white text-4xl md:text-5xl lg:text-6xl mb-6 max-w-4xl mx-auto">
+                Pronto para parar de perder dinheiro por falta de gestão?
+            </h2>
+            <p class="text-platinum text-xl mb-8 max-w-2xl mx-auto">
+                Agende agora um diagnóstico gratuito pelo WhatsApp e descubra exatamente onde sua empresa está deixando dinheiro na mesa.
+            </p>
+            
+            <div class="mb-10">
+                <a href="https://wa.me/5551991425591?text=Olá!%20Quero%20agendar%20meu%20diagnóstico%20gratuito%20com%20a%20Sophisa." target="_blank" rel="noopener noreferrer" class="text-gold text-4xl md:text-5xl font-heading font-bold hover:opacity-80 transition">
+                    (51) 99142-5591
+                </a>
+            </div>
+
+            <a href="https://wa.me/5551991425591?text=Olá!%20Quero%20agendar%20meu%20diagnóstico%20gratuito%20com%20a%20Sophisa." target="_blank" rel="noopener noreferrer" class="btn btn-gold shimmer text-lg px-8 py-5 mb-6">
+                📲 Falar com a Sophisa agora no WhatsApp
+            </a>
+            
+            <p class="text-platinum text-sm opacity-80 mb-8">
+                Sem compromisso. Sem enrolação. Você fala diretamente com quem toma decisões.
+            </p>
+
+            <div class="guarantees">
+                <div class="guarantee-item">
+                    <svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Resposta em até 2 horas úteis</span>
+                </div>
+                <div class="guarantee-item">
+                    <svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Diagnóstico 100% gratuito</span>
+                </div>
+                <div class="guarantee-item">
+                    <svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Sem scripts de vendas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy py-12">
+        <div class="container text-center">
+            <img src="logo.png" alt="Sophisa Soluções Integradas" class="logo-img-footer">
+            <p class="text-platinum opacity-80 mb-6">Sophisa Soluções Integradas · Gestão Prática para PMEs · Porto Alegre, RS</p>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="text-white hover:text-gold transition">Instagram</a>
+                <a href="#" class="text-white hover:text-gold transition">LinkedIn</a>
+                <a href="https://wa.me/5551991425591" target="_blank" rel="noopener noreferrer" class="text-white hover:text-gold transition">WhatsApp</a>
+            </div>
+            <p class="text-gold font-bold mb-4">(51) 99142-5591</p>
+            <p class="text-platinum text-sm opacity-50">Copyright &copy; 2024-2025 Sophisa Soluções Integradas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/5551991425591?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Sophisa." target="_blank" rel="noopener noreferrer" class="floating-wa" id="floating-wa">
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        <span class="wa-text">Falar com a Sophisa</span>
+    </a>
+
+    <script>
+        // Progress Bar & Header Glassmorphism
+        const progressBar = document.getElementById("progress-bar");
+        const header = document.getElementById("header");
+        
+        window.addEventListener('scroll', () => {
+            // Progress Bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+            
+            // Header Glassmorphism
+            if (winScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        reveals.forEach(r => revealObserver.observe(r));
+
+        // Floating WhatsApp Delay
+        setTimeout(() => {
+            document.getElementById('floating-wa').classList.add('show');
+        }, 3000);
+
+        // Canvas Particles
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let parallaxX = 0;
+        let parallaxY = 0;
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.getElementById('hero').offsetHeight;
+            initParticles();
+        }
+        window.addEventListener('resize', resizeCanvas);
+        
+        window.addEventListener('mousemove', (e) => {
+            let centerX = window.innerWidth / 2;
+            let centerY = window.innerHeight / 2;
+            parallaxX = (e.clientX - centerX) * 0.05;
+            parallaxY = (e.clientY - centerY) * 0.05;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if(this.x > canvas.width) this.x = 0;
+                if(this.x < 0) this.x = canvas.width;
+                if(this.y > canvas.height) this.y = 0;
+                if(this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(201, 168, 76, 0.6)';
+                ctx.beginPath();
+                ctx.arc(this.x + parallaxX * (this.size*0.5), this.y + parallaxY * (this.size*0.5), this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            let num = (canvas.width * canvas.height) / 12000;
+            for(let i=0; i<num; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for(let i=0; i<particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                // Connect
+                for(let j=i; j<particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(201, 168, 76, ${0.2 - dist/600})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x + parallaxX * (particles[i].size*0.5), particles[i].y + parallaxY * (particles[i].size*0.5));
+                        ctx.lineTo(particles[j].x + parallaxX * (particles[j].size*0.5), particles[j].y + parallaxY * (particles[j].size*0.5));
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        resizeCanvas();
+        animateParticles();
+
+        // 3D Cards
+        const cards3D = document.querySelectorAll('.card-3d');
+        cards3D.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0)`;
+            });
+        });
+
+        // Counters
+        const counters = document.querySelectorAll('.counter-val');
+        const counterObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    let count = 0;
+                    const updateCount = () => {
+                        const inc = target / 60;
+                        if(count < target) {
+                            count += inc;
+                            entry.target.innerText = Math.ceil(count);
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            entry.target.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    counterObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObs.observe(c));
+
+        // Timeline Line Scroll Progress
+        const timelineBox = document.getElementById('timeline-box');
+        const timelineProgress = document.getElementById('timeline-progress');
+        window.addEventListener('scroll', () => {
+            if(!timelineBox) return;
+            const rect = timelineBox.getBoundingClientRect();
+            const winHeight = window.innerHeight;
+            if(rect.top < winHeight && rect.bottom > 0) {
+                let progress = ((winHeight - rect.top) / (rect.height + winHeight/2)) * 100;
+                if(progress < 0) progress = 0;
+                if(progress > 100) progress = 100;
+                timelineProgress.style.width = progress + '%';
+            }
+        });
+
+        // Carousel Depoimentos
+        const track = document.getElementById('carousel-track');
+        const dots = document.querySelectorAll('.dot');
+        let currentIndex = 0;
+        
+        function updateCarousel() {
+            let width = document.querySelector('.carousel-item').clientWidth;
+            track.style.transform = `translateX(-${currentIndex * width}px)`;
+            dots.forEach(d => d.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+        }
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateCarousel();
+            });
+        });
+        
+        window.addEventListener('resize', updateCarousel);
+    </script>
+</body>
+</html>
